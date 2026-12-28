@@ -1,0 +1,15 @@
+services:
+  agent2api:
+    image: aimodcc/agent2api:latest
+    ports:
+      - "3065:3065"
+    environment:
+      TZ: "Asia/Shanghai"
+      AGENT2API_IMAGE_CACHE_MB: "8"
+      AGENT2API_IMAGE_COMPRESS_CACHE_MB: "8"
+      AGENT2API_CAPTCHA_ENABLED: "1"
+    volumes:
+      - agent2api-data:/data
+
+volumes:
+  agent2api-data:
